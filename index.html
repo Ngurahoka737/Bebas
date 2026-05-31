@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Form Studio</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark"><span></span><span></span><span></span></div>
+          <div>
+            <strong>FORM</strong>
+            <small>SCULPT STUDIO</small>
+          </div>
+        </div>
+        <nav class="main-nav" aria-label="Main navigation">
+          <button class="nav-item active">Sculpt</button>
+          <button class="nav-item">Material</button>
+          <button class="nav-item">Scene</button>
+        </nav>
+        <div class="top-actions">
+          <button class="icon-button" id="undoButton" title="Undo (Ctrl+Z)">↶</button>
+          <button class="icon-button" id="redoButton" title="Redo (Ctrl+Shift+Z)">↷</button>
+          <span class="top-divider"></span>
+          <button class="ghost-button" id="resetButton">Reset sphere</button>
+          <button class="primary-button" id="exportButton">Export OBJ</button>
+        </div>
+      </header>
+
+      <aside class="toolbar" aria-label="Sculpt tools">
+        <div class="toolbar-label">TOOLS</div>
+        <button class="tool-button active" data-tool="draw" title="Draw">
+          <span class="tool-icon">◒</span><span>Draw</span>
+        </button>
+        <button class="tool-button" data-tool="inflate" title="Inflate">
+          <span class="tool-icon">◉</span><span>Inflate</span>
+        </button>
+        <button class="tool-button" data-tool="smooth" title="Smooth">
+          <span class="tool-icon">≈</span><span>Smooth</span>
+        </button>
+        <button class="tool-button" data-tool="flatten" title="Flatten">
+          <span class="tool-icon">▬</span><span>Flatten</span>
+        </button>
+        <button class="tool-button" data-tool="pinch" title="Pinch">
+          <span class="tool-icon">⌁</span><span>Pinch</span>
+        </button>
+        <div class="toolbar-spacer"></div>
+        <button class="tool-button compact" id="wireframeButton" title="Toggle wireframe">
+          <span class="tool-icon">◇</span><span>Wire</span>
+        </button>
+      </aside>
+
+      <main class="viewport-wrap">
+        <canvas id="glCanvas"></canvas>
+        <canvas id="overlayCanvas"></canvas>
+        <div class="viewport-top">
+          <div class="mode-chip"><span class="live-dot"></span> Sculpt mode</div>
+          <div class="mesh-info" id="meshInfo">0 vertices · 0 faces</div>
+        </div>
+        <div class="viewport-bottom">
+          <div class="shortcut-group">
+            <span><kbd>LMB</kbd> sculpt</span>
+            <span><kbd>RMB</kbd> orbit</span>
+            <span><kbd>Wheel</kbd> zoom</span>
+            <span><kbd>Shift</kbd> smooth</span>
+            <span><kbd>Ctrl</kbd> invert</span>
+          </div>
+        </div>
+      </main>
+
+      <aside class="properties">
+        <section class="panel">
+          <div class="panel-heading">
+            <div>
+              <small>ACTIVE BRUSH</small>
+              <h2 id="brushTitle">Draw</h2>
+            </div>
+            <div class="brush-preview" id="brushPreview"></div>
+          </div>
+          <p class="brush-description" id="brushDescription">
+            Raises or lowers the surface with a soft circular falloff.
+          </p>
+        </section>
+
+        <section class="panel control-panel">
+          <label class="range-row">
+            <span><b>Radius</b><output id="radiusValue">72 px</output></span>
+            <input id="radiusInput" type="range" min="20" max="160" value="72" />
+          </label>
+          <label class="range-row">
+            <span><b>Strength</b><output id="strengthValue">42%</output></span>
+            <input id="strengthInput" type="range" min="1" max="100" value="42" />
+          </label>
+        </section>
+
+        <section class="panel">
+          <div class="section-title">Symmetry</div>
+          <label class="switch-row">
+            <span>
+              <b>X axis mirror</b>
+              <small>Sculpt both sides at once</small>
+            </span>
+            <input id="symmetryInput" type="checkbox" checked />
+            <i></i>
+          </label>
+        </section>
+
+        <section class="panel">
+          <div class="section-title">Display</div>
+          <label class="switch-row">
+            <span>
+              <b>Wireframe overlay</b>
+              <small>Inspect mesh density</small>
+            </span>
+            <input id="wireframeInput" type="checkbox" />
+            <i></i>
+          </label>
+          <label class="switch-row">
+            <span>
+              <b>Brush cursor</b>
+              <small>Show surface radius guide</small>
+            </span>
+            <input id="cursorInput" type="checkbox" checked />
+            <i></i>
+          </label>
+        </section>
+
+        <section class="tip-card">
+          <small>QUICK TIP</small>
+          <p>Hold <b>Shift</b> while sculpting for a temporary smoothing pass.</p>
+        </section>
+      </aside>
+    </div>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
